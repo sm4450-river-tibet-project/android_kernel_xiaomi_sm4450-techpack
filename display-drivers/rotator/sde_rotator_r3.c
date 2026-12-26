@@ -2899,7 +2899,8 @@ void sde_hw_rotator_pre_pmevent(struct sde_rot_mgr *mgr, bool pmon)
 			_sde_hw_rotator_dump_status(rot, NULL);
 			SDEROT_EVTLOG_TOUT_HANDLER("rot", "rot_dbg_bus",
 					"vbif_dbg_bus", "panic");
-		} else if (!SDE_ROTTOP_IN_OFFLINE_MODE(rotopmode) &&
+		} else if ((l_ts || h_ts) &&
+				!SDE_ROTTOP_IN_OFFLINE_MODE(rotopmode) &&
 				((regdmasts & REGDMA_BUSY) ||
 						(rotsts & ROT_BUSY_BIT))) {
 			/*
@@ -2909,8 +2910,9 @@ void sde_hw_rotator_pre_pmevent(struct sde_rot_mgr *mgr, bool pmon)
 				"Inline Rot busy: regdma-sts:0x%x, rottop-sts:0x%x, rottop-opmode:0x%x\n",
 				regdmasts, rotsts, rotopmode);
 			sde_hw_rotator_reset(rot, NULL);
-		} else if ((regdmasts & REGDMA_BUSY) ||
-				(rotsts & ROT_BUSY_BIT)) {
+		} else if ((l_ts || h_ts) &&
+				((regdmasts & REGDMA_BUSY) ||
+						(rotsts & ROT_BUSY_BIT))) {
 			_sde_hw_rotator_dump_status(rot, NULL);
 			SDEROT_EVTLOG_TOUT_HANDLER("rot", "rot_dbg_bus",
 					"vbif_dbg_bus", "panic");
