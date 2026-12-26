@@ -2888,7 +2888,8 @@ void sde_hw_rotator_pre_pmevent(struct sde_rot_mgr *mgr, bool pmon)
 				regdmasts, rotsts);
 		SDEROT_EVTLOG(l_ts, h_ts, l_hwts, h_hwts, regdmasts, rotsts);
 
-		if (((l_ts != l_hwts) || (h_ts != h_hwts)) &&
+		if ((l_ts || h_ts) &&
+				((l_ts != l_hwts) || (h_ts != h_hwts)) &&
 				((regdmasts & REGDMA_BUSY) ||
 				 (rotsts & ROT_STATUS_MASK))) {
 			SDEROT_ERR(
