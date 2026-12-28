@@ -62,12 +62,13 @@ def _get_module_srcs(target, variant, module, options):
     return globbed_srcs
 
 def define_target_variant_modules(target, variant, modules, extra_options = [], config_option = None, vm_target = False):
-    kernel_build_variant = "{}_{}".format(target, variant)
+    soc_target = "ravelin" if target == "parrot" else target
+    kernel_build_variant = "{}_{}".format(soc_target, variant)
     options = _get_options(target, variant, config_option, modules, extra_options)
     module_rules = []
     target_local_defines = []
     modules = [securemsm_modules[module_name] for module_name in modules]
-    tv = "{}_{}".format(target, variant)
+    tv = "{}_{}".format(soc_target, variant)
 
     deps = select({
         "//build/kernel/kleaf:socrepo_true": [
