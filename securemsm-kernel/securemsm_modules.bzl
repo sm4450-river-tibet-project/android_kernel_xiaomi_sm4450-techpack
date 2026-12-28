@@ -95,8 +95,7 @@ register_securemsm_module(
             ],
         }
     },
-    deps = (["%b_qseecom_dlkm"] if QSEECOM_ENABLED else []) +
-        [":smcinvoke_kernel_headers", ":qseecom_kernel_headers"],
+    deps = [":smcinvoke_kernel_headers", ":qseecom_kernel_headers", "%b_qseecom_dlkm"],
     hdrs = [":smcinvoke_kernel_headers"],
 )
 
