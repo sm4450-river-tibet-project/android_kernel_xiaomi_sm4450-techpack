@@ -11,7 +11,8 @@ load(
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 
 def _replace_formatting_codes(target, variant, s):
-    kernel_build = "{}_{}".format(target, variant)
+    soc_target = "ravelin" if target == "parrot" else target
+    kernel_build = "{}_{}".format(soc_target, variant)
 
     return s.replace("%b", kernel_build).replace("%t", target)
 
