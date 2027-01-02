@@ -4,13 +4,15 @@ load("//vendor/qcom/opensource/mm-drivers:target_variants.bzl", "get_all_variant
 
 def _define_module(target, variant):
     tv = "{}_{}".format(target, variant)
+    # sky: the 6.12 soc-repo target is ravelin while this techpack calls it parrot
+    soc_tv = "ravelin_{}".format(variant) if target == "parrot" else tv
 
     deps = select({
         "//build/kernel/kleaf:socrepo_true": ["//soc-repo:all_headers"],
         "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
     })
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//soc-repo:{}_base_kernel".format(tv),
+        "//build/kernel/kleaf:socrepo_true": "//soc-repo:{}_base_kernel".format(soc_tv),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
     })
 
