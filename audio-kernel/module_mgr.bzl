@@ -79,24 +79,26 @@ def _define_target_modules(target, variant, registry, modules, product = None, c
     rule_prefix = "{}_{}_{}".format(target, variant, product) if product else "{}_{}".format(target, variant)
     enabled_modules = _get_enabled_module_objs(registry, modules)
     options = _combine_target_module_options(enabled_modules, config_options)
+    # sky: the 6.12 soc-repo target is ravelin while this techpack calls it parrot
+    soc_target = "ravelin" if target == "parrot" else target
     headers = select({
         "//build/qcom_build_extensions:qtisocrepo_true": [
             "//soc-repo:all_headers",
-            "//soc-repo:{}_{}/drivers/firmware/qcom/qcom-scm".format(target, variant),
-            "//soc-repo:{}_{}/drivers/pinctrl/qcom/pinctrl-msm".format(target, variant),
-            "//soc-repo:{}_{}/drivers/soc/qcom/pdr_interface".format(target, variant),
-            "//soc-repo:{}_{}/drivers/remoteproc/rproc_qcom_common".format(target, variant),
-            "//soc-repo:{}_{}/drivers/base/regmap/qti-regmap-debugfs".format(target, variant),
-            "//soc-repo:{}_{}/drivers/power/supply/qti_battery_charger".format(target, variant),
-            "//soc-repo:{}_{}/drivers/soc/qcom/wcd_usbss_i2c".format(target, variant),
-            "//soc-repo:{}_{}/drivers/soc/qcom/fsa4480_i2c".format(target, variant),
-            "//soc-repo:{}_{}/kernel/trace/qcom_ipc_logging".format(target, variant),
-            "//soc-repo:{}_{}/drivers/soc/qcom/socinfo".format(target, variant),
+            "//soc-repo:{}_{}/drivers/firmware/qcom/qcom-scm".format(soc_target, variant),
+            "//soc-repo:{}_{}/drivers/pinctrl/qcom/pinctrl-msm".format(soc_target, variant),
+            "//soc-repo:{}_{}/drivers/soc/qcom/pdr_interface".format(soc_target, variant),
+            "//soc-repo:{}_{}/drivers/remoteproc/rproc_qcom_common".format(soc_target, variant),
+            "//soc-repo:{}_{}/drivers/base/regmap/qti-regmap-debugfs".format(soc_target, variant),
+            "//soc-repo:{}_{}/drivers/power/supply/qti_battery_charger".format(soc_target, variant),
+            "//soc-repo:{}_{}/drivers/soc/qcom/wcd_usbss_i2c".format(soc_target, variant),
+            "//soc-repo:{}_{}/drivers/soc/qcom/fsa4480_i2c".format(soc_target, variant),
+            "//soc-repo:{}_{}/kernel/trace/qcom_ipc_logging".format(soc_target, variant),
+            "//soc-repo:{}_{}/drivers/soc/qcom/socinfo".format(soc_target, variant),
         ] + registry.hdrs,
         "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"] + registry.hdrs,
     })
     kernel_build = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//soc-repo:{}_{}_base_kernel".format(target, variant),
+        "//build/qcom_build_extensions:qtisocrepo_true": "//soc-repo:{}_{}_base_kernel".format(soc_target, variant),
         "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}_{}".format(target, variant),
     })
 

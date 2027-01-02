@@ -10,6 +10,7 @@ targets = [
     "vienna",
     "malabar",
     "niobe",
+    "parrot",
     "autogvm",
 ]
 
